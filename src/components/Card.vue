@@ -5,7 +5,9 @@
 </template>
 
 <script lang="ts">
-export default {
+import { defineComponent } from 'vue'
+
+export default defineComponent({
   name : 'Card',
   props: {
     title: String,
@@ -18,7 +20,7 @@ export default {
       required: false,
     }
   },
-}
+})
 </script>
 
 <style scoped lang="scss">

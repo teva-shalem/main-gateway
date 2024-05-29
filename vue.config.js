@@ -1,4 +1,6 @@
-module.exports = {
+const { defineConfig } = require('@vue/cli-service')
+
+module.exports = defineConfig({
   pwa: {
     name: 'שער טבע שלם',
     manifestOptions: {
@@ -38,4 +40,4 @@ module.exports = {
         return args
       })
   },
-}
+})

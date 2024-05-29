@@ -2,14 +2,21 @@
 <span class="tooltip-container">
   <b-link :id="identifier" class="tooltip-trigger"><slot></slot></b-link>
 
-  <b-popover :target="identifier" :placement="position || 'top'" triggers="hover focus" :show="show">
+  <b-popover 
+    triggers="hover focus"
+    :target="identifier" 
+    :placement="position || 'top'"
+    :show="show"
+    @show="$emit('show')">
     <template #default><slot name="content"></slot></template>
   </b-popover>
 </span>
 </template>
 
 <script lang="ts">
-export default {
+import { defineComponent } from 'vue'
+
+export default defineComponent({
   name    : 'Tooltip',
   props   : {
     position: {
@@ -21,12 +28,13 @@ export default {
       default: false,
     },
   },
+  emits: ['show'],
   computed: {
-    identifier: function() {
+    identifier: function(): string {
       return Math.random().toString()
     },
   },
-}
+})
 </script>
 
 <style scoped lang="scss">

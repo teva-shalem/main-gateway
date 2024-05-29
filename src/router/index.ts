@@ -61,7 +61,7 @@ const router = new VueRouter({
   routes,
 })
 
-router.afterEach((to, from) => {
+router.afterEach(() => {
   window.scrollTo({top: 0})
 })
 

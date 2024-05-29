@@ -42,7 +42,7 @@ declare module 'vue-cal' {
         // end: new Date(2018, 11 - 1, 19, 14, 0),
         title?: string; // Optional.
         content?: string; // Optional.
-        contentFull?: string; // opens in a  d ialog
+        contentFull?: string; // opens in a dialog
         class?: string; // Optional - space-separated css classes.
         background?: boolean; // Optional. (Event type not CSS property)
         split?: number | string; // Optional.
@@ -260,7 +260,7 @@ declare module 'vue-cal' {
     }
 
 
-    export interface VueCal extends Props {}
+    // export interface VueCal extends Props {}
 
     export class VueCal extends Vue {
         $on<T extends keyof Events>(event: T, callback: EventListeners[T]): any

@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts">
-import Vue, {PropType} from 'vue'
+import {PropType, defineComponent} from 'vue'
 import VueCal, {
   Event as VueCalEvent, Props as VueCalProps, OnEventClick
   } from 'vue-cal'
@@ -37,10 +37,11 @@ import 'vue-cal/dist/vuecal.css'
 import 'vue-cal/dist/i18n/he.js'
 
 export interface CalendarEvent {
-  start: string | Date;
-  end: string | Date;
+  start: Date;
+  end: Date;
   title: string;
   titleFull: string;
+  contentFull?: string;
   subtitle?: string;
   description: string;
   isBackground?: boolean;
@@ -52,13 +53,13 @@ function transformCalendarEvent(eventData: CalendarEvent): VueCalEvent & {subtit
 
   return {
     start, end, title, subtitle, titleFull,
-    contentFull: description, 
-    class: className, 
+    contentFull: description,
+    class: className,
     background: isBackground
   }
 }
 
-export default Vue.extend({
+export default defineComponent({
   name    : 'Calendar',
   components: { VueCal },
   props: {
@@ -76,7 +77,7 @@ export default Vue.extend({
       type: Function as PropType<OnEventClick>,
       required: false
     },
-    events: {type: Array as PropType<CalendarEvent[]>},
+    events: {type: Array as PropType<CalendarEvent[]>, required: true},
   },
   computed: {
     vueCalProps(): VueCalProps {
@@ -89,7 +90,7 @@ export default Vue.extend({
         props.hideViewSelector = true
         props.dblclickToNavigate = false
       }
-      
+
       if (this.hideShabat) {
         props.hideWeekdays = [6]
       }
@@ -110,7 +111,7 @@ export default Vue.extend({
       if (this.onMoeedClickEvent) {
         props.onEventClick = this.onMoeedClickEvent
       }
-      
+
       return props
     }
   },

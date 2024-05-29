@@ -13,7 +13,7 @@
       <template #arrow-after>
         <button type="button" aria-label="שבוע הבא" class="vuecal__arrow vuecal__arrow--next" style="font-size: 1.2em;">&#x21b6;</button>
       </template>
-      
+
       <template #today-button><button>היום</button></template>
 
       <template #weekday-heading={heading}>
@@ -31,10 +31,10 @@
       </template>
     </Calendar>
 
-    <b-modal id="calendar-modal" hide-header-close hide-footer centered>
-      <template #modal-header class="d-flex">
+    <b-modal id="calendar-modal" hide-header-close hide-footer centered v-if="selectedEvent">
+      <template #modal-header>
         <h5 class="modal-title">{{selectedEvent.titleFull}}</h5>
-        <h5 class="modal-title text-left">{{selectedEvent.start.formatTime()}}-{{selectedEvent.end.formatTime()}}</h5>
+        <h5 class="modal-title text-left">{{selectedEvent.start.formatTime('HH:mm')}}-{{selectedEvent.end.formatTime('HH:mm')}}</h5>
       </template>
       
       <template #default>
@@ -45,7 +45,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { defineComponent } from 'vue'
 
 import Calendar, {CalendarEvent} from '@/components/Calendar.vue'
 import sohhbetSettings from '@/content/sohhbet-settings.json'
@@ -53,7 +53,7 @@ import sohhbetMentors from '@/content/sohhbet-mentors.json'
 import luzPeima, {MoeedPeima} from '@/content/luz-peima.json'
 import oganeyZman from '@/content/oganey-zman.json'
 
-export default Vue.extend({
+export default defineComponent({
   name    : 'SchoolCalendar',
   components: { Calendar },
   computed: {
@@ -119,7 +119,7 @@ export default Vue.extend({
       return timeToShavuaa(date)
     },
 
-    onMoeedClickEvent(event: any) {
+    onMoeedClickEvent(event: CalendarEvent) {
       this.selectedEvent = event
       this.$bvModal.show('calendar-modal')
       
@@ -129,9 +129,9 @@ export default Vue.extend({
       })
     }
   },
-  data: () => ({
-    selectedEvent: {},
-  })
+  data (): {selectedEvent?: CalendarEvent} {
+    return {selectedEvent: undefined}
+  }
 })
 </script>
 

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {JsonData} from '@/data/JsonData'
 import {Drash} from '@/data/pardes/drash'
 

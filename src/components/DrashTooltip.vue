@@ -1,5 +1,6 @@
 <template>
-  <Tooltip :position="position" :show="showInitially" ref="tooltip" :id="term">
+  <Tooltip :position="position" :show="showInitially" ref="tooltip" :id="term" 
+    @show="shouldTrack ? $root.$emit('track', 'exposed-drash', {term}) : null">
     <slot></slot>
     <template #content>
       <div v-if="imageValue" class="popover-image" :style="{
@@ -13,12 +14,12 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { defineComponent } from 'vue'
 import Tooltip from '@/components/Tooltip.vue'
 import {drash} from '@/data/jsons'
 import {isTermDrashText, isTermDrashImage} from '@/data/pardes/drash'
 
-export default Vue.extend({
+export default defineComponent({
   name      : 'DrashTooltip',
   props     : {
     term : {
@@ -46,21 +47,7 @@ export default Vue.extend({
       return isTermDrashText(this.term) ? drash.data[this.term] : null
     },
   },
-  mounted() {
-    if (this.shouldTrack) {
-      const {$gtag, term, $refs: {tooltip}} = this
-
-      this.$root.$on('bv::popover::show', (e: Event) => {
-        try {
-          // @ts-ignore
-          const isSameTooltip = e.target.id === tooltip.$children[0].$el.id
-          if (isSameTooltip) $gtag.event('exposed-drash', {term})
-        } catch (e) {
-          console.error(e)
-        }
-      })
-    }
-  },
+  emits: ['track'],
   components: {
     Tooltip,
   },
